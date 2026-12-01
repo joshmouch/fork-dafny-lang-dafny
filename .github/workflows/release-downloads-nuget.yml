@@ -109,7 +109,7 @@ jobs:
 
   test-dafny-libraries:
 
-    runs-on: ${{ matrix.os }}
+    runs-on: ${{ matrix.fleet-runner }}
     strategy:
       fail-fast: false
       matrix:
@@ -117,6 +117,15 @@ jobs:
         # but note we need to skip Dafny since nuget install doesn't work for dotnet tools.
         library-name: [ DafnyPipeline, DafnyServer, DafnyLanguageServer, DafnyRuntime, DafnyCore, DafnyDriver ]
         os: [ ubuntu-latest, ubuntu-22.04, macos-14, windows-2022 ]
+        include:
+          - os: ubuntu-latest
+            fleet-runner: ai-fleet-amd64
+          - os: ubuntu-22.04
+            fleet-runner: ai-fleet-amd64
+          - os: macos-14
+            fleet-runner: macos-14
+          - os: windows-2022
+            fleet-runner: ai-fleet-windows
 
     steps:
     # Verify that the dependencies of the libraries we publish (e.g. DafnyLanguageServer)

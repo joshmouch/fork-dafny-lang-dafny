@@ -19,7 +19,7 @@ jobs:
       num_shards: 5
 
   get-version:
-    runs-on: ubuntu-22.04
+    runs-on: ai-fleet-amd64
     steps:
       - id: get-version
         uses: battila7/get-version-action@v2

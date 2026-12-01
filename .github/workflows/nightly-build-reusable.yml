@@ -34,7 +34,7 @@ jobs:
 
   determine-vars:
     if: github.repository_owner == 'dafny-lang' && inputs.publish-prerelease
-    runs-on: ubuntu-22.04
+    runs-on: ai-fleet-amd64
     permissions:
       contents: read
     steps:

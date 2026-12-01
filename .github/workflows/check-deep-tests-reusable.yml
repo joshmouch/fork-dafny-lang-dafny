@@ -6,7 +6,7 @@ on:
 
 jobs:
   check-deep-tests:
-    runs-on: ubuntu-22.04
+    runs-on: ai-fleet-amd64
     steps:
     - name: Checkout Dafny
       uses: actions/checkout@v7
